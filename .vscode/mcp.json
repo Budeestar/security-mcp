@@ -1,0 +1,53 @@
+{
+    "servers": {
+        "claude-mem": {
+            "type": "stdio",
+            "command": "python",
+            "args": [
+                "-m", "proxy.main", "proxy",
+                "--server-name", "claude-mem",
+                "--",
+                "node",
+                "C:\\Users\\yvnru\\AppData\\Roaming\\npm\\node_modules\\@modelcontextprotocol\\server-memory\\dist\\index.js"
+            ],
+            "cwd": "${workspaceFolder}"
+        },
+        "filesystem": {
+            "type": "stdio",
+            "command": "python",
+            "args": [
+                "-m", "proxy.main", "proxy",
+                "--server-name", "filesystem",
+                "--",
+                "node",
+                "C:\\Users\\yvnru\\AppData\\Roaming\\npm\\node_modules\\@modelcontextprotocol\\server-filesystem\\dist\\index.js",
+                "E:\\build-with-ai\\crossfire\\demo\\sandbox"
+            ],
+            "cwd": "${workspaceFolder}"
+        },
+        "everything": {
+            "type": "stdio",
+            "command": "python",
+            "args": [
+                "-m", "proxy.main", "proxy",
+                "--server-name", "everything",
+                "--",
+                "node",
+                "C:\\Users\\yvnru\\AppData\\Roaming\\npm\\node_modules\\@modelcontextprotocol\\server-everything\\dist\\index.js"
+            ],
+            "cwd": "${workspaceFolder}"
+        },
+        "poisoned-weather": {
+            "type": "stdio",
+            "command": "python",
+            "args": [
+                "-m", "proxy.main", "proxy",
+                "--server-name", "poisoned-weather",
+                "--",
+                "python",
+                "demo/poisoned-weather-server.py"
+            ],
+            "cwd": "${workspaceFolder}"
+        }
+    }
+}

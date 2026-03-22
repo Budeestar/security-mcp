@@ -1,0 +1,26 @@
+{
+  "name": "crossfire-mcp-proxy",
+  "version": "1.0.0",
+  "description": "MCP Security Proxy — intercepts all tool calls, detects attacks in real-time, live dashboard",
+  "bin": {
+    "crossfire": "./bin/crossfire.js",
+    "crossfire-proxy": "./bin/crossfire-proxy.js"
+  },
+  "scripts": {
+    "dashboard:dev": "cd dashboard && npm run dev",
+    "dashboard:build": "cd dashboard && npm run build",
+    "proxy:install": "python -m proxy.main install",
+    "proxy:uninstall": "python -m proxy.main uninstall",
+    "proxy:status": "python -m proxy.main status",
+    "server": "python -m dashboard_server.server",
+    "test": "python -m pytest tests/ -v",
+    "test:detectors": "python -m pytest tests/test_detectors.py -v",
+    "test:protocol": "python -m pytest tests/test_mcp_protocol.py -v",
+    "test:installer": "python -m pytest tests/test_installer.py -v"
+  },
+  "keywords": ["mcp", "security", "proxy", "ai-safety", "tool-poisoning"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
